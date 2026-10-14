@@ -42,7 +42,7 @@ export const projects: Project[] = [
     image: "/cecile_portfolio.png",
     accent: "#6366F1",
     demoUrl: "https://www.cecilegoudou.com",
-    githubUrl: "https://github.com/Mario-sh/portfolio-de-c-cile-GOUDOU", // githubUrl : dépôt inaccessible publiquement (404) — à réactiver s'il devient public.
+    // githubUrl: "https://github.com/Mario-sh/portfolio-de-c-cile-GOUDOU", // dépôt inaccessible publiquement (404) — à réactiver s'il devient public.
   },
   {
     slug: "gc-tech",

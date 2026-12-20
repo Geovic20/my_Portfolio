@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
 import { useLanguage } from "@/contexts/language-context"
+import { SectionPath } from "@/components/section-path"
 
 export function ServicesSection() {
   const { t } = useLanguage()
@@ -38,10 +39,11 @@ export function ServicesSection() {
   ]
 
   return (
-    <section className="bg-white py-12 md:py-16 lg:py-24">
+    <section id="services" className="bg-white py-12 md:py-16 lg:py-24 scroll-mt-28">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10 md:mb-12 lg:mb-16">
+            <SectionPath id="services" />
             <h2 className="text-3xl sm:text-4xl md:text-[52px] md:leading-15 font-bold mb-3 md:mb-4 leading-tight">
               {t("services.title")}{" "}
               <span className="bg-[#FF4A60] text-white px-2 py-1 md:px-3 md:py-1 inline-block">

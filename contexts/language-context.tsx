@@ -102,6 +102,7 @@ const translations = {
     },
     notFound: {
       title: "Cette page n'existe pas",
+      shellError: "aucun fichier ou dossier de ce type",
       description:
         "Le lien est peut-être cassé, ou la page a été déplacée. Pas de panique : tout le reste du site est à un clic d'ici.",
       backHome: "Retour à l'accueil",
@@ -276,6 +277,7 @@ const translations = {
     },
     notFound: {
       title: "This page doesn't exist",
+      shellError: "no such file or directory",
       description:
         "The link may be broken, or the page has moved. No worries: the rest of the site is one click away.",
       backHome: "Back to home",

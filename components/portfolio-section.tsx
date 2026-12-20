@@ -3,6 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useLanguage } from "@/contexts/language-context"
+import { SectionPath } from "@/components/section-path"
 import { featuredProjects, localizeProject } from "@/lib/projects"
 
 export function PortfolioSection() {
@@ -11,9 +12,10 @@ export function PortfolioSection() {
   const projects = featuredProjects.map((project) => localizeProject(project, language))
 
   return (
-    <section className="container mx-auto px-4 py-16 md:py-24">
+    <section id="projects" className="container mx-auto px-4 py-16 md:py-24 scroll-mt-28">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
+          <SectionPath id="projects" />
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
             {t("portfolioPreview.title")} <br />
             <span className="bg-[#FFC224] text-black px-3 py-1 inline-block">

@@ -76,7 +76,7 @@
 
 @theme inline {
   --font-sans: "Onest", "Onest Fallback", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -163,3 +163,56 @@
   }
 }
 
+
+/* Curseur de terminal, utilisé par les chemins de section (~/projets). */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: text-bottom;
+  background: currentColor;
+}
+
+.caret-blink {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Un groupe qui s'assemble élément par élément à son entrée à l'écran
+   (pile technique, cartes de projets…). Voir useReveal. */
+[data-reveal="armed"] .reveal-item {
+  opacity: 0;
+}
+
+[data-reveal="shown"] .reveal-item {
+  /* backwards : rien n'est figé après coup, les effets de survol restent libres. */
+  animation: reveal-item-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes reveal-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink,
+  [data-reveal="shown"] .reveal-item {
+    animation: none;
+  }
+  [data-reveal] .reveal-item {
+    opacity: 1;
+  }
+}

@@ -8,11 +8,11 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/language-context"
 import { projects, localizeProject } from "@/lib/projects"
+import { SectionPath, useReveal, revealIndex } from "@/components/section-path"
 
 export default function PortfolioPage() {
   const { t, language } = useLanguage()
-
-
+  const [gridRef, gridReveal] = useReveal<HTMLDivElement>(0.1)
 
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
@@ -21,6 +21,7 @@ export default function PortfolioPage() {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-12 md:py-16 lg:py-24">
         <div className="max-w-4xl mx-auto text-center space-y-4 md:space-y-6">
+          <SectionPath path="portfolio" className="!mb-0" />
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-4">
             {t("portfolio.title")}{" "}
             <span className="bg-[#2F81F7] text-white px-2 py-1 md:px-3 md:py-2 inline-block">
@@ -36,13 +37,14 @@ export default function PortfolioPage() {
       {/* Projects Grid */}
       <section className="container mx-auto px-4 py-12 md:py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
-            {projects.map((raw) => {
+          <div ref={gridRef} data-reveal={gridReveal} className="grid sm:grid-cols-2 gap-6 md:gap-8">
+            {projects.map((raw, index) => {
               const project = localizeProject(raw, language)
               return (
               <div
                 key={project.slug}
-                className="bg-white border-3 md:border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 md:hover:-translate-x-1 md:hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] md:hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all"
+                style={revealIndex(index)}
+                className="reveal-item bg-white border-3 md:border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 md:hover:-translate-x-1 md:hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] md:hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all"
               >
                 {/* Project Image */}
                 <div
@@ -60,7 +62,11 @@ export default function PortfolioPage() {
 
                 {/* Project Content */}
                 <div className="p-4 sm:p-5 md:p-6 space-y-3 md:space-y-4">
-                  <h3 className="text-xl sm:text-2xl font-bold">{project.title}</h3>
+                  <div>
+                    {/* L'identifiant du projet, présenté comme son dossier. */}
+                    <p className="font-mono text-xs sm:text-sm font-bold text-[#2F81F7] mb-1">~/portfolio/{project.slug}</p>
+                    <h3 className="text-xl sm:text-2xl font-bold">{project.title}</h3>
+                  </div>
                   <p className="text-gray-600 leading-relaxed text-sm sm:text-base">{project.description}</p>
 
                   {/* Technologies */}

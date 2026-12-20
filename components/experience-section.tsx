@@ -4,6 +4,7 @@ import { FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { useLanguage } from "@/contexts/language-context"
+import { SectionPath } from "@/components/section-path"
 import { siteConfig } from "@/lib/site"
 
 export function ExperienceSection() {
@@ -37,10 +38,11 @@ export function ExperienceSection() {
   ]
 
   return (
-    <section className="bg-black py-16 md:py-24">
+    <section id="experience" className="bg-black py-16 md:py-24 scroll-mt-28">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-start">
           <div className="text-white pt-0 md:pt-12 md:sticky md:top-12 self-start">
+            <SectionPath id="experience" tone="light" />
             <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold mb-6 md:mb-8 leading-[1.3]">
               {t("experience.title")}{" "}
               <span className="bg-[#6366F1] text-white px-3 py-1 inline-block">{t("experience.titleHighlight")}</span>

@@ -30,6 +30,21 @@ export type Project = {
 // en fin de liste, sous un séparateur.
 export const projects: Project[] = [
   {
+    slug: "magazine-muse",
+    titleFr: "Magazine en ligne Muse",
+    titleEn: "Muse online magazine",
+    descFr:
+      "Site du magazine Muse, le magazine en ligne des femmes qui inspirent : portraits, culture, ambition, histoires vécues et communauté, depuis le Bénin. Site bilingue français/anglais avec rubriques et articles.",
+    descEn:
+      "Website of Muse, the online magazine of women who inspire: portraits, culture, ambition, true stories and community, from Benin. Bilingual French/English site with sections and articles.",
+    tagFr: "Magazine en ligne",
+    tagEn: "Online magazine",
+    technologies: ["Next.js", "React", "Vercel"],
+    image: "/magazine-muse.png",
+    accent: "#6A1992",
+    demoUrl: "https://www.magazinemuse.com/fr",
+  },
+  {
     slug: "portfolio-cecile-goudou",
     featured: true,
     titleFr: "Portfolio journaliste",
@@ -42,7 +57,7 @@ export const projects: Project[] = [
     image: "/cecile_portfolio.png",
     accent: "#6366F1",
     demoUrl: "https://www.cecilegoudou.com",
-    githubUrl: "https://github.com/Mario-sh/portfolio-de-c-cile-GOUDOU", // githubUrl : dépôt inaccessible publiquement (404) — à réactiver s'il devient public.
+    // githubUrl: "https://github.com/Mario-sh/portfolio-de-c-cile-GOUDOU", // dépôt inaccessible publiquement (404) — à réactiver s'il devient public.
   },
   {
     slug: "gc-tech",

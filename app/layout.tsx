@@ -2,9 +2,8 @@ import type React from "react"
 import type { Metadata } from "next"
 
 import "./globals.css"
-import { Onest } from "next/font/google"
+import { Onest, JetBrains_Mono } from "next/font/google"
 import { LanguageProvider } from "@/contexts/language-context"
-import { IntroLoader } from "@/components/intro-loader"
 import { siteConfig, siteUrl } from "@/lib/site"
 import { Analytics } from "@vercel/analytics/next"
 
@@ -13,6 +12,13 @@ const onest = Onest({
   subsets: ["latin"],
   weight: ["500", "700"],
   variable: "--font-onest",
+})
+
+// Monospace voice for the terminal, paths and other "dev" details.
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-jetbrains-mono",
 })
 
 export const metadata: Metadata = {
@@ -63,9 +69,9 @@ export default function RootLayout({
       <head>
         <meta name="google" content="notranslate" />
       </head>
-      <body className={`${onest.variable} font-sans antialiased overflow-x-hidden`}>
+      <body className={`${onest.variable} ${jetbrainsMono.variable} font-sans antialiased overflow-x-hidden`}>
         <LanguageProvider>
-          <IntroLoader>{children}</IntroLoader>
+          {children}
         </LanguageProvider>
         {/* Injects the tracking beacon only on Vercel deployments; it is inert
             locally and adds nothing to the page in development. */}

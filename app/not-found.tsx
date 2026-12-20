@@ -5,10 +5,12 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/language-context"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Home, FolderOpen } from "lucide-react"
 
 export default function NotFound() {
   const { t } = useLanguage()
+  const pathname = usePathname()
 
   return (
     <main className="min-h-screen bg-[#FFFFFF] flex flex-col">
@@ -19,6 +21,11 @@ export default function NotFound() {
           <div className="inline-block bg-[#FF6B7A] border-4 border-black px-8 py-3 md:px-12 md:py-5 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] mb-8 md:mb-10 -rotate-2">
             <span className="text-6xl sm:text-7xl md:text-8xl font-bold text-white tracking-tight">404</span>
           </div>
+
+          {/* L'erreur telle qu'un shell la donnerait, avec l'adresse réellement demandée. */}
+          <p className="font-mono text-sm md:text-base font-bold text-[#FF4A60] mb-3 md:mb-4 break-all">
+            cd: {pathname}: {t("notFound.shellError")}
+          </p>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight">
             {t("notFound.title")}

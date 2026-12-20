@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
 import { useLanguage } from "@/contexts/language-context"
+import { SectionPath } from "@/components/section-path"
 
 export function AboutSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="container mx-auto px-4 py-16 md:py-32">
+    <section id="about" className="container mx-auto px-4 py-16 md:py-32 scroll-mt-28">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="flex justify-center">
           <div className="relative w-full max-w-lg aspect-square border-4 border-black rounded-full overflow-hidden bg-[#FF6B6B] shadow-[-8px_8px_0px_0px_rgba(0,0,0,1)]">
@@ -26,6 +27,7 @@ export function AboutSection() {
 
         <div className="space-y-6 md:space-y-8">
           <div>
+            <SectionPath id="about" />
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
               {t("aboutSection.title")}{" "}
               <span className="bg-[#2F81F7] text-white px-3 py-1 inline-block">{t("aboutSection.titleHighlight")}</span>

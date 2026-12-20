@@ -6,10 +6,12 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/language-context"
 import { siteConfig } from "@/lib/site"
+import { SectionPath, useReveal, revealIndex } from "@/components/section-path"
 import Link from "next/link"
 
 export default function ContactPage() {
   const { t } = useLanguage()
+  const [cardsRef, cardsReveal] = useReveal<HTMLDivElement>()
 
   // URLs sourced from siteConfig so a profile change is a one-line edit.
   const socialLinks = [
@@ -34,6 +36,7 @@ export default function ContactPage() {
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
+            <SectionPath path="contact" />
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 md:mb-4 leading-tight px-4">
               {t("contact.title")}{" "}
               <span className="bg-[#2F81F7] text-white px-2 py-1 md:px-3 md:py-1 inline-block">
@@ -43,13 +46,14 @@ export default function ContactPage() {
             <p className="text-base sm:text-lg text-[#393939] max-w-2xl mx-auto px-4">{t("contact.subtitle")}</p>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 md:gap-6 mb-8 md:mb-12">
+          <div ref={cardsRef} data-reveal={cardsReveal} className="grid sm:grid-cols-2 gap-4 md:gap-6 mb-8 md:mb-12">
             {/* WhatsApp */}
             <a
               href={`https://wa.me/${siteConfig.phone.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-white border-3 md:border-4 border-black rounded-xl md:rounded-2xl p-5 md:p-8 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-200"
+              style={revealIndex(0)}
+              className="reveal-item group bg-white border-3 md:border-4 border-black rounded-xl md:rounded-2xl p-5 md:p-8 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-200"
             >
               <div className="flex items-start gap-3 md:gap-4">
                 <div className="bg-[#25D366] text-white p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shrink-0">
@@ -66,7 +70,8 @@ export default function ContactPage() {
             {/* Email */}
             <a
               href={`mailto:${siteConfig.email}`}
-              className="group bg-white border-3 md:border-4 border-black rounded-xl md:rounded-2xl p-5 md:p-8 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-200"
+              style={revealIndex(1)}
+              className="reveal-item group bg-white border-3 md:border-4 border-black rounded-xl md:rounded-2xl p-5 md:p-8 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-200"
             >
               <div className="flex items-start gap-3 md:gap-4">
                 <div className="bg-[#FF6B7A] text-white p-3 md:p-4 rounded-lg md:rounded-xl border-2 border-black shrink-0">
@@ -82,6 +87,7 @@ export default function ContactPage() {
           </div>
 
           <div className="bg-white border-3 md:border-4 border-black rounded-xl md:rounded-2xl p-5 md:p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            <SectionPath path={{ fr: "contact/reseaux", en: "contact/social" }} className="text-center" />
             <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-center">{t("contact.socialTitle")}</h2>
             <p className="text-center text-[#393939] mb-6 md:mb-8 text-sm md:text-base px-4">
               {t("contact.socialSubtitle")}
